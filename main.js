@@ -875,8 +875,10 @@ function crackSheet(w, h, s) {
   const ang = Array.from({ length: n }, (_, i) => (i + .15 + r() * .7) / n * TAU);
   const at = (a, d) => [ix + Math.cos(a) * d, iy + Math.sin(a) * d];
   const len = ang.map(toEdge);
-  const r1 = ang.map((a, i) => at(a, Math.min(D * (.09 + r() * .05), len[i] * .4)));
-  const r2 = ang.map((a, i) => at(a, Math.min(D * (.24 + r() * .1), len[i] * .75)));
+  // A little angular drift gives the larger pane irregular, connected fracture lines.
+  const bend = () => s.backdrop ? (r() - .5) * TAU / n * .47 : 0;
+  const r1 = ang.map((a, i) => at(a + bend(), Math.min(D * (.09 + r() * .05), len[i] * .4)));
+  const r2 = ang.map((a, i) => at(a + bend(), Math.min(D * (.24 + r() * .1), len[i] * .75)));
   const edge = ang.map((a, i) => at(a, len[i]));
   const corners = [[0, 0], [w, 0], [w, h], [0, h]].map(c => ({ c, a: (Math.atan2(c[1] - iy, c[0] - ix) + TAU) % TAU }));
   const pieces = [];
@@ -891,6 +893,43 @@ function crackSheet(w, h, s) {
   }
   return { pieces, rays: ang.map((a, i) => [[ix, iy], r1[i], r2[i], edge[i]]), rings: [r1, r2] };
 }
+// Keep the old blue pane on its own layer. Its cutouts reveal the live dawn
+// underneath, while the original title and both page sheets stay in front.
+let glassCanvas;
+function makeBackdrop(w, h, front) {
+  if (!glassCanvas) {
+    glassCanvas = document.createElement('canvas');
+    glassCanvas.className = 'blue-glass shards';
+    glassCanvas.setAttribute('aria-hidden', 'true');
+    glassCanvas.style.zIndex = '1';
+    const landscape = $('.dawn', finStage);
+    landscape.style.zIndex = '0';
+    landscape.after(glassCanvas);
+  }
+  const layer = fit(glassCanvas, 1.25);
+  // Match the stage's elliptical radial gradient once, at a resolution suited
+  // to its smooth colour field. Each fragment samples this same resting surface.
+  const img = document.createElement('canvas');
+  img.width = Math.max(2, Math.round(384 * w / Math.max(w, h)));
+  img.height = Math.max(2, Math.round(384 * h / Math.max(w, h)));
+  const paint = img.getContext('2d');
+  paint.fillStyle = '#09111e';
+  paint.fillRect(0, 0, img.width, img.height);
+  const cx = img.width * .5, cy = img.height * .73;
+  paint.translate(cx, cy);
+  paint.scale(cx * Math.SQRT2, cy * Math.SQRT2);
+  const gradient = paint.createRadialGradient(0, 0, 0, 0, 0, 1);
+  gradient.addColorStop(0, '#27303c');
+  gradient.addColorStop(.68, '#09111e');
+  paint.fillStyle = gradient;
+  paint.fillRect(-2, -2, 4, 4);
+
+  // The first page's impact continues through the material behind it.
+  const hit = [(front.x + front.hit[0] * front.w) / w, (front.y + front.hit[1] * front.h) / h];
+  const pane = { backdrop: true, img, x: 0, y: 0, w, h, hit, seed: 37,
+    rays: w < 580 ? 13 : 17, lag: .008 };
+  return { ...pane, ...crackSheet(w, h, pane), layer };
+}
 let shard = null, finP = 0, lastP = -1;
 function sizeShards() {
   if (reduce || !SHEETS.every(s => s.img.complete && s.img.naturalWidth)) return;
@@ -899,6 +938,7 @@ function sizeShards() {
     const box = s.img.getBoundingClientRect();
     return { ...s, x: box.left - st.left, y: box.top - st.top, w: box.width, h: box.height, ...crackSheet(box.width, box.height, s) };
   }) };
+  shard.backdrop = makeBackdrop(shard.w, shard.h, shard.sheets[0]);
   finStage.classList.add('shatter-on');
   lastP = -1;
 }
@@ -906,7 +946,10 @@ const path = (g, pts) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineT
 function drawCracks(g, s, c) {
   g.save();
   g.lineCap = g.lineJoin = 'round';
-  for (const [lw, col] of [[4, 'rgba(255,255,255,.22)'], [1.2, 'rgba(255,255,255,.95)']]) {
+  const strokes = s.backdrop
+    ? [[3.2, 'rgba(89,146,182,.26)'], [1.15, 'rgba(194,222,236,.81)']]
+    : [[4, 'rgba(255,255,255,.22)'], [1.2, 'rgba(255,255,255,.95)']];
+  for (const [lw, col] of strokes) {
     g.lineWidth = lw; g.strokeStyle = col; g.beginPath();
     for (const ray of s.rays) {
       g.moveTo(ray[0][0], ray[0][1]);
@@ -921,19 +964,23 @@ function drawCracks(g, s, c) {
     });
     g.stroke();
   }
-  const [ix, iy] = s.rays[0][0];
-  g.fillStyle = `rgba(255,255,255,${(.85 * (1 - c)).toFixed(3)})`;
-  g.beginPath(); g.arc(ix, iy, 5 + 26 * c, 0, Math.PI * 2); g.fill();
+  if (!s.backdrop) {
+    const [ix, iy] = s.rays[0][0];
+    g.fillStyle = `rgba(255,255,255,${(.85 * (1 - c)).toFixed(3)})`;
+    g.beginPath(); g.arc(ix, iy, 5 + 26 * c, 0, Math.PI * 2); g.fill();
+  }
   g.restore();
 }
 function drawShards(p) {
   if (!shard) return;
-  const { g, w: W, h: H } = shard;
-  g.clearRect(0, 0, W, H);
+  const { w: W, h: H, backdrop } = shard;
+  shard.g.clearRect(0, 0, W, H);
+  backdrop.layer.g.clearRect(0, 0, W, H);
   if (p >= .85) return;
-  for (const s of shard.sheets) {
-    const crack = clamp01((p - .035 - s.lag) / .14);
-    const burst = clamp01((p - .16 - s.lag) / .60);
+  for (const s of [backdrop, ...shard.sheets]) {
+    const g = s.backdrop ? s.layer.g : shard.g;
+    const crack = clamp01((p - .035 - s.lag) / (s.backdrop ? .119 : .14));
+    const burst = clamp01((p - .16 - s.lag) / (s.backdrop ? .53 : .60));
     if (burst === 1) continue;
     g.save();
     g.translate(s.x, s.y);
@@ -957,7 +1004,8 @@ function drawShards(p) {
       g.translate(-pc.cx, -pc.cy);
       path(g, pc.pts);
       g.save(); g.clip(); g.drawImage(s.img, 0, 0, s.w, s.h); g.restore();
-      g.strokeStyle = 'rgba(226,247,255,.78)'; g.lineWidth = 1.2; g.stroke();
+      g.strokeStyle = s.backdrop ? 'rgba(167,204,225,.57)' : 'rgba(226,247,255,.78)';
+      g.lineWidth = s.backdrop ? 1 : 1.2; g.stroke();
       g.restore();
     }
     g.restore();
@@ -1010,7 +1058,7 @@ function renderFinale(p) {
   lastP = finP = p;
   const vars = {
     '--burst': smooth(.12,.58,p), '--head':1-smooth(.06,.3,p),
-    '--rise':smooth(.17,.72,p), '--dawn':smooth(.14,.73,p), '--beacon':smooth(.37,.78,p),
+    '--rise':smooth(.17,.72,p), '--dawn':shard ? smooth(.09,.26,p) : smooth(.14,.73,p), '--beacon':smooth(.37,.78,p),
     '--copy':smooth(.48,.91,p)
   };
   for (const k in vars) finStage.style.setProperty(k, vars[k].toFixed(4));

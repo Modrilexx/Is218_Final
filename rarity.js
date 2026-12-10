@@ -2,7 +2,7 @@
   const gallery = document.querySelector('.mine-strip');
   const cards = [...gallery.querySelectorAll('.phone')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const narrow = matchMedia('(max-width: 820px)');
+  const hoverInput = matchMedia('(any-hover: hover)');
   let pinned = null;
   let hover = null;
   let focused = null;
@@ -30,7 +30,7 @@
     button.setAttribute('aria-pressed', 'false');
     caption.replaceChildren(button);
     card.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') { hover = card; showCard(); }
+      if (hoverInput.matches && event.pointerType === 'mouse') { hover = card; showCard(); }
     });
     card.addEventListener('pointerleave', () => {
       if (hover === card) { hover = null; showCard(); }
@@ -43,7 +43,7 @@
       pinned = pinned === card ? null : card;
       focused = hover = null;
       showCard();
-      if (pinned && narrow.matches) {
+      if (pinned && gallery.scrollWidth > gallery.clientWidth) {
         const center = card.offsetLeft + card.offsetWidth / 2 - gallery.clientWidth / 2;
         gallery.scrollTo({ left: center, behavior: reduced.matches ? 'instant' : 'smooth' });
       }

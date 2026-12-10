@@ -432,14 +432,23 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .then-back { top:5% }
 .shards { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none }
 .shatter-on .then-stack { opacity:0 }
-.dawn-copy { position:absolute; z-index:4; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:clamp(46px,11svh,160px) 12px 0; opacity:var(--copy); pointer-events:none; text-align:center }
+.dawn-copy {
+  --compass-size: min(43.5vw, 48svh, 389px);
+  --headline-top: clamp(46px, 11svh, 160px);
+  position: absolute; z-index: 4; inset: 0; padding-inline: 12px;
+  display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: start;
+  /* Anchor the compass to the stage, allowing wrapped copy to claim more room. */
+  grid-template-rows: minmax(max-content, calc(52% - var(--compass-size) / 2)) max-content 1fr;
+  opacity: var(--copy); pointer-events: none; text-align: center;
+}
+.dawn-copy .thesis { margin-block: var(--headline-top) clamp(12px, 2svh, 24px) }
 .thesis { font-size:clamp(52px,min(10.8vw,16svh),164px); line-height:.93; font-weight:810; font-variation-settings:"wdth" 73; letter-spacing:-.062em; margin:0; text-shadow:0 2px 24px #08142155 }
 .thesis span,.thesis em { display:inline-block; transform:translateY(calc((1 - var(--copy)) * .45em)) }
 .thesis em { margin-inline-start:.08em; font-family:"Instrument Serif",Georgia,serif; font-weight:400; letter-spacing:-.045em; transform:translateY(calc((1 - var(--copy)) * .8em)) }
 .loop {
   --orbit-period: 26.4s;
   --orbit-active-glow: drop-shadow(0 0 2px #ffe9b080) drop-shadow(0 0 13px #ffe684);
-  margin: auto 0; padding: 0; display: block; width: min(43.5vw, 48svh, 389px);
+  margin: 0; padding: 0; display: block; width: var(--compass-size);
   border: none; border-radius: 50%; color: var(--bone); background: none;
   cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent;
 }
@@ -466,8 +475,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .then-stack { inset:17% 0 3%; flex-direction:column; gap:clamp(10px,1.7svh,24px) }
   .then { flex:0 0 auto; top:0; width:min(92vw,58svh) }
   .finale-head { top:7% }
-  .dawn-copy { padding-top:18svh }
-  .loop { width: min(62vw, 44svh, 351px) }
+  .dawn-copy { --headline-top: 18svh; --compass-size: min(62vw, 44svh, 351px) }
 }
 @media (prefers-reduced-motion: reduce) {
   .orbit,.orbit-label,.ridge-fox,.ridge-legs,.ridge-spider { animation:none }
