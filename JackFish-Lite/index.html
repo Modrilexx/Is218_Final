@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1618">
+  <title>JackFish Light · Table simulator</title>
+  <style>
+    html { color-scheme: dark; background: #071112 }
+    body { margin: 0 }
+    main { margin-inline: auto; max-width: 1430px; padding: clamp(5px,1.6vw,26px) }
+    noscript { font-family: system-ui, sans-serif }
+  </style>
+</head>
+<body>
+  <main id="jackfish"><noscript>Enable JavaScript to play the simulated blackjack table.</noscript></main>
+  <script type="module">
+    import { mount } from './jackfish.js';
+    mount(document.querySelector('#jackfish'));
+  </script>
+</body>
+</html>

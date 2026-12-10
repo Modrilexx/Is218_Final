@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Moudatsos — Portfolio</title>
+<meta name="description" content="Michael Moudatsos — games, simulations and creator analytics, built by directing AI.">
+<meta name="theme-color" content="#1a1c2b">
+<!-- The opening scene waits up to 0.7 s for the fonts, then plays. Without JavaScript everything shows at once. -->
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('go')},700)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=table-intro">
+<link rel="stylesheet" href="rarity.css">
+<script src="rarity.js" defer></script>
+<script src="main.js?v=table-intro" defer></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<!-- One sky behind the middle worlds. Its colour and light follow the scroll: moonlight, lantern, screen glow. -->
+<div class="sky" aria-hidden="true"></div>
+<!-- Over the sky, for the lower worlds: the JackFish lobby, then TikTok's waves and hearts, then the aurora and stars as night falls (main.js) -->
+<canvas class="scene" aria-hidden="true"></canvas>
+
+<!-- TOP BAR: always visible -->
+<header class="bar">
+  <a class="bar-name" href="#top">Michael Moudatsos</a>
+</header>
+
+<main id="top">
+
+<!-- ═════════ HERO + PORTFOLIO INDEX ═════════ -->
+<section class="hero" aria-labelledby="hero-title">
+  <span class="sun" data-depth=".55" aria-hidden="true"></span>
+  <div class="cloud-field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <svg class="forest forest-mtn" data-depth=".42" data-tone="mtn" data-trees="9" data-seed="5" aria-hidden="true"></svg>
+  <svg class="forest forest-far" data-depth=".22" data-tone="far" data-trees="34" data-seed="3" aria-hidden="true"></svg>
+  <!-- A shy fox crosses deep in the trees now and then (main.js) -->
+  <div class="fox-run" data-depth=".08" aria-hidden="true">
+  <svg class="fox-bank" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="trail-ground" fill="#24332d"/></svg>
+  <svg class="fox" viewBox="0 0 64 34" aria-hidden="true">
+    <g fill="#3a2317">
+      <rect class="leg" x="17.5" y="20" width="3" height="14"/>
+      <rect class="leg b" x="22" y="21" width="3" height="13"/>
+      <rect class="leg b" x="38.5" y="21" width="2.8" height="13"/>
+      <rect class="leg" x="43" y="21" width="2.8" height="13"/>
+    </g>
+    <g class="fox-body">
+      <g class="fox-tail"><polygon points="16,17 6,12 1,15 2,20 8,23 17,22" fill="#94502b"/><polygon points="1,15 4.5,13.4 5.5,18.6 2,20" fill="#d9cbb2"/></g>
+      <polygon points="15,16 24,13 40,13 46,17 44,23 36,25 22,25 15,22" fill="#a65c2e"/>
+      <polygon points="15,20.5 45,20 44,23 36,25 22,25 15,22" fill="#7f431f"/>
+      <polygon points="44,18 48,19 46.5,23 43,22" fill="#e1d4bd"/>
+      <g class="fox-head">
+        <polygon points="40,13 46,9 47.5,2 50.5,8.5 55,11 62,14 56,17 48,19 44,18" fill="#b0652f"/>
+        <polygon points="46,9 47.5,2 49,8" fill="#5b3019"/>
+        <polygon points="55,14.2 62,14 56,17 51,16.6" fill="#e1d4bd"/>
+        <circle cx="53" cy="12" r=".9" fill="#140b06"/>
+        <circle cx="61.6" cy="14" r=".9" fill="#140b06"/>
+      </g>
+    </g>
+  </svg>
+  </div>
+  <svg class="forest forest-near" data-depth=".08" data-tone="near" data-trees="15" data-seed="11" aria-hidden="true"></svg>
+  <!-- Fireflies: data-flies = how many, then the band they fly in (top and bottom, as shares of the height) -->
+  <canvas class="flies" data-flies="26 .42 .97" aria-hidden="true"></canvas>
+
+  <div class="hero-inner">
+    <div class="hero-top">
+      <h1 id="hero-title" class="hero-name"><span class="line"><span data-board data-github="" data-linkedin="">Michael</span></span> <span class="line"><span data-board data-github="GitHub" data-linkedin="LinkedIn">Moudatsos</span></span></h1>
+      <!-- Pointing at a profile turns each data-board text into its data-github or data-linkedin words, tile by tile; "" turns it away (main.js) -->
+      <nav class="hero-links" aria-label="Profiles">
+        <a class="orb" href="https://github.com/Modrilexx" target="_blank" rel="noopener" aria-label="GitHub profile" data-key="github"><span class="orb-body"><span class="orb-halo"></span><span class="orb-face"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#fff" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></span></span></a>
+        <a class="orb" href="https://www.linkedin.com/in/michael-m-05a474253/" target="_blank" rel="noopener" aria-label="LinkedIn profile" data-key="linkedin"><span class="orb-body"><span class="orb-halo"></span><span class="orb-face"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3.2" fill="#0a66c2"/><path fill="#fff" d="M5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zM3.555 9h3.564v11.452H3.555zM9.351 9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351z"/></svg></span></span></a>
+      </nav>
+    </div>
+    <!-- EDIT: one-line positioning statement -->
+    <p class="hero-line" data-board data-github="GitHub Profile" data-linkedin="LinkedIn Profile">Games, simulations and creator analytics</p>
+  </div>
+
+  <nav class="index" id="work" aria-label="Portfolio index">
+    <a href="#climb"><span>Glimmer</span></a>
+    <a href="#rarity"><span>Rarity</span></a>
+    <a href="#jackfish"><span>JackFish Light</span></a>
+    <a href="#live"><span>TikTok LIVE</span></a>
+    <a href="#then-now"><span>Then → Now</span></a>
+    <!-- A faint cricket hops along this line (main.js) -->
+    <svg class="cricket" viewBox="0 0 20 12" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M7 8 3.5 2.5 2 12"/><path d="M10.5 9.6 9.4 12M13 9.4 14.2 12M15.6 6.4Q18.4 1.6 20 2.6"/></g><ellipse cx="9" cy="8" rx="4.6" ry="2.1" fill="currentColor"/><circle cx="14.2" cy="7.3" r="1.8" fill="currentColor"/></svg>
+  </nav>
+</section>
+
+<!-- Sky palettes: data-sky = top and bottom colour; data-glow = light colour (r g b alpha), then x% y% width% height%.
+     Optional data-sky-at = where the colour is reached and where it starts to leave, in screen heights from the top and the bottom
+     (negative: before the section starts). Bands between worlds carry a middle colour of their own. -->
+
+<!-- Moving through the forest valley into Glimmer. -->
+<div class="ridge-approach" aria-hidden="true">
+  <svg viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="ravine-light" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox" gradientTransform="rotate(-12 .5 .5)"><stop stop-color="#7a7976"/><stop offset=".42" stop-color="#8e8778"/><stop offset="1" stop-color="#394739"/></linearGradient>
+      <linearGradient id="ravine-mist" x2="0" y2="1"><stop stop-color="#b8b69e" stop-opacity=".42"/><stop offset="1" stop-color="#a1b5a3" stop-opacity="0"/></linearGradient>
+      <path id="approach-pine" d="M0 0l-9 23 5-2-11 23 7-2-14 24 18-4v9h6v-9l18 4-13-24 7 2-11-23 5 2z"/>
+    </defs>
+    <rect width="1200" height="340" fill="url(#ravine-light)"/>
+    <g class="approach-peaks">
+      <path d="M0 158L120 128 201 145 315 94 378 121 448 100 548 142 659 93 727 113 841 50 941 103 1015 78 1200 116V340H0Z" fill="#636d68"/>
+      <path d="M0 185l204-51 94 27 147-30 122 44 116-16 158-109-60 105 99-31 106 35 124-37 90 37v181H0z" fill="#52635b"/>
+      <path d="M0 197q185-43 360-18t350-3q250-46 490-18v62q-249-44-472-3t-386-1Q170 183 0 214z" fill="url(#ravine-mist)"/>
+    </g>
+    <g class="approach-ravine">
+      <path d="M0 71l105 35 82 48 92 12 88 39 85 7 121 44 94 22 109 62H0Z" fill="#384d42"/>
+      <path d="M1200 92l-174 28-117 60-91 14-93 47-80 25-48 38-81 36h684Z" fill="#304438"/>
+      <g fill="#304438"><use href="#approach-pine" transform="translate(157 102) scale(.67)"/><use href="#approach-pine" transform="translate(251 140) scale(.49)"/><use href="#approach-pine" transform="translate(356 181) scale(.3)"/><use href="#approach-pine" transform="translate(407 188) scale(.32)"/><use href="#approach-pine" transform="translate(797 179) scale(.48)"/><use href="#approach-pine" transform="translate(845 158) scale(.59)"/><use href="#approach-pine" transform="translate(1032 80) scale(.75)"/></g>
+    </g>
+    <g class="approach-fringe" fill="#18271e"><path d="M0 186l159 32 120 25 92 43 138 30 51 24H0zm1200-60-95 47-95 32-109 70-101 40-40 25h440z"/><use href="#approach-pine" transform="translate(128 97) scale(2.1)"/><use href="#approach-pine" transform="translate(210 168) scale(1.2)"/><use href="#approach-pine" transform="translate(1001 143) scale(1.4)"/><use href="#approach-pine" transform="translate(1116 59) scale(2)"/></g>
+  </svg>
+</div>
+
+<!-- ═════════ 01 · THE CLIMB (forest, flowers bloom) ═════════ -->
+<section class="climb world-forest" id="climb" aria-labelledby="climb-title" data-sky="#141d19 #0f1813" data-glow="228 237 162 .1 70 4 66 52">
+  <svg class="forest forest-floor" data-tone="floor" data-trees="16" data-seed="21" aria-hidden="true"></svg>
+  <canvas class="flies" data-flies="18 .36 .98" aria-hidden="true"></canvas>
+  <header class="sec-head" data-reveal>
+    <h2 id="climb-title" class="sec-title" data-drift="x -3">Glimmer</h2>
+    <!-- Glimmer -->
+    <p class="sec-sub">Follow the moonlit trail from the old mill to the keep. Find the bow and arrows, scale the cliff, and fend off three trolls to relight the lantern.</p>
+  </header>
+
+  <p class="method" id="glimmer-controls">WASD to move, right-drag to look, hold F to climb, Space to vault, Q to shoot, and E to interact. On a phone, use the thumb pad, drag the view and tap the action buttons.</p>
+
+  <div class="stage" data-bloom data-drift="s .07" data-reveal>
+    <div class="flowers" aria-hidden="true"></div>
+    <div class="game-frame" tabindex="-1">
+      <!-- Game still. Replace the file to change it. -->
+      <figure class="slot cover" data-slot="Game still → assets/climb-still.webp">
+        <img src="assets/climb-still.webp" alt="Glimmer’s moonlit forest trail, with a lit watermill on the left and the old keep above the cliffs" onerror="this.remove()">
+      </figure>
+      <button class="play-big" type="button" data-launch="climb" aria-describedby="glimmer-controls">▶ Play Glimmer</button>
+    </div>
+    <div class="frame-tools" hidden>
+      <button type="button" data-fullscreen>Fullscreen</button>
+      <button type="button" data-close>Close game</button>
+    </div>
+  </div>
+</section>
+
+<!-- forest → pixelated mine -->
+<div class="band" data-band="pixelate" aria-hidden="true"><canvas></canvas></div>
+
+<!-- ═════════ 02 · RARITY (pixelated mine) ═════════ -->
+<section class="rarity world-mine" id="rarity" aria-labelledby="rarity-title" data-sky="#0e0c0b #17100b" data-glow="255 181 71 .15 4 64 52 62">
+  <!-- The game's dirt, drawn by main.js the way Rarity draws it, with a few gems glinting in it -->
+  <div class="dirt" aria-hidden="true"></div>
+  <header class="sec-head" data-reveal>
+    <h2 id="rarity-title" class="sec-title" data-drift="x -3"><img src="assets/rarity-logo.svg" alt="Rarity" width="46" height="12"></h2>
+    <div class="rarity-intro">
+      <div>
+        <!-- EDIT: Rarity description -->
+        <p class="sec-sub">A daily trivia game played in a pixel-art mine. Eight prompts a day: answer one and you dig — the rarer your answer, the rarer the gem, from coal up to black opal. Play solo, duel a friend, and compare scores with your chat.</p>
+      </div>
+    </div>
+  </header>
+
+  <canvas class="mine-tunnel" aria-hidden="true"></canvas>
+
+  <!-- Each tile: drop a new file at the same path to swap it. -->
+  <div class="mine-gallery">
+  <div class="mine-strip" data-reveal>
+    <figure class="phone">
+      <div class="slot" data-slot="assets/rarity-clip.mp4"><video src="assets/rarity-clip.mp4" muted loop playsinline preload="metadata" aria-label="Rarity gameplay: a prompt, a typed answer, then the miner digs up a pink diamond" onerror="this.remove()"></video></div>
+      <figcaption>The loop: answer, dig, find the gem</figcaption>
+    </figure>
+    <figure class="phone">
+      <div class="slot" data-slot="assets/rarity-mine.jpg"><img src="assets/rarity-mine.jpg" alt="Rarity's mine in its holiday theme: a miner beside a fireplace and tree, a score meter at 295" loading="lazy" onerror="this.remove()"></div>
+      <figcaption>The mine, holiday theme</figcaption>
+    </figure>
+    <figure class="phone">
+      <div class="slot" data-slot="assets/rarity-answers.jpg"><img src="assets/rarity-answers.jpg" alt="Answers screen: 796 accepted answers to a movie prompt, 5 of them black opal" loading="lazy" onerror="this.remove()"></div>
+      <figcaption>796 accepted answers. Only 5 are black opal.</figcaption>
+    </figure>
+    <figure class="phone">
+      <div class="slot" data-slot="assets/rarity-score.jpg"><img src="assets/rarity-score.jpg" alt="End of day: 220 out of 800, with the eight gems found" loading="lazy" onerror="this.remove()"></div>
+      <figcaption>Daily score: 220 of 800</figcaption>
+    </figure>
+    <figure class="phone">
+      <div class="slot" data-slot="assets/rarity-duel.jpg"><img src="assets/rarity-duel.jpg" alt="Duel results: the practice bot beat me 596 to 122" loading="lazy" onerror="this.remove()"></div>
+      <figcaption>Duel mode. The practice bot won, 596–122.</figcaption>
+    </figure>
+    <figure class="phone">
+      <div class="slot"><video data-rarity-motion src="assets/rarity-duel-preview.mp4" poster="assets/rarity-duel-poster.webp" muted loop playsinline preload="none" aria-label="Rarity’s two-player Duel in action"></video></div>
+      <figcaption>Duel gameplay</figcaption>
+    </figure>
+    <figure class="phone">
+      <div class="slot"><video data-rarity-motion src="assets/rarity-answers-preview.mp4" poster="assets/rarity-answers-poster.webp" muted loop playsinline preload="none" aria-label="Rarity’s answer browser showing accepted answers and gem rarities"></video></div>
+      <figcaption>Answer showcase</figcaption>
+    </figure>
+  </div>
+  </div>
+  <div class="duels-note" id="rarity-duels" aria-labelledby="duels-title">
+    <h3 id="duels-title">How Duels Work</h3>
+    <ul class="duels-stack">
+      <li><strong>Client:</strong> I built the Duel game flow in Swift for iMessage.</li>
+      <li><strong>Backend:</strong> I used Google Firebase to share match state and keep both players in sync.</li>
+      <li><strong>Playtesting:</strong> I tested a live Duel with friends to check the two-player flow outside practice mode.</li>
+    </ul>
+    <figure><img src="assets/rarity-swift.webp" alt="The Swift files for Rarity’s Duels in Xcode" loading="lazy"><figcaption>Rarity’s Duels files in Xcode.</figcaption></figure>
+  </div>
+</section>
+
+<!-- mine → numbers: the dirt thins out while numbers light up in it, then the lobby fades in -->
+<div class="band band-long" data-band="digits" aria-hidden="true"><canvas></canvas></div>
+
+<!-- ═════════ 03 · JACKFISH LIGHT (a casino lobby made of numbers; the room is drawn on the scene canvas) ═════════ -->
+<section class="jackfish world-numbers" id="jackfish" aria-labelledby="jackfish-title" data-sky="#140b08 #1d110c" data-glow="255 196 120 .12 50 8 70 50">
+  <header class="sec-head" data-reveal>
+    <h2 id="jackfish-title" class="sec-title" data-drift="x -3">JackFish <em>Light</em></h2>
+    <p class="sec-sub">Play through a six-deck blackjack shoe. Trace each card from the shoe to the felt, watch the count change, and compare the estimated outcomes of your next move.</p>
+  </header>
+
+  <div class="stage" data-reveal>
+    <div class="game-frame sim-frame" tabindex="-1">
+      <figure class="slot cover" data-slot="Simulator still → assets/jackfish-six-deck-table.png">
+        <img src="assets/jackfish-six-deck-table.png" alt="JackFish Light’s simulated blackjack table with the current shoe count and estimated outcomes for each move" loading="lazy" onerror="this.remove()">
+      </figure>
+      <button class="play-big" type="button" data-launch="jackfish">▶ Run the simulator</button>
+    </div>
+    <div class="frame-tools" hidden>
+      <button type="button" data-close>Close simulator</button>
+    </div>
+  </div>
+  <p class="code-link">
+    <!-- SLOT: public code link. Put the URL in href and delete aria-disabled="true". -->
+    <a href="https://github.com/Modrilexx/JackFish_Light" target="_blank" rel="noopener">JackFish Light source on GitHub</a>
+  </p>
+</section>
+
+<!-- lobby → pink: hearts rise like LIVE likes while the light turns rose, and the waves come in -->
+<div class="band band-likes" data-sky="#6e1f45 #c43a72" data-glow="255 156 191 .25 50 100 80 50" aria-hidden="true"></div>
+
+<!-- ═════════ 04 · TIKTOK LIVE (analytics; the pink and white waves are drawn on the scene canvas) ═════════ -->
+<section class="live world-pink" id="live" aria-labelledby="live-title" data-sky="#ffd3e2 #fff1f6" data-glow="255 45 111 .12 50 100 90 40" data-sky-at="-.2 .25">
+  <header class="sec-head" data-reveal>
+    <!-- Every number below is copied from the screenshots in assets/tiktok-*.jpg, labeled as TikTok labels it. -->
+    <h2 id="live-title" class="sec-title" data-drift="x -3">34s → 46s</h2>
+    <p class="sec-sub">Average watch duration on two of my TikTok LIVE streams, two months apart. More people came, and on average they stayed longer.</p>
+  </header>
+
+  <div class="compare" data-reveal>
+    <article class="stream stream-a" data-drift="y -2">
+      <h3>Feb 15 <small>“Unlocking Ranked LIVE!!!” · 1 h 38 min</small></h3>
+      <figure class="shot"><img src="assets/tiktok-feb15.jpg" alt="TikTok Key metrics for the Feb 15 LIVE: views 3.4K, unique viewers 2.9K, active viewers 104, average watch duration 0m34s, peak concurrent viewers 192, average concurrent viewers 65" loading="lazy"></figure>
+      <dl>
+        <div class="key"><dt>Average watch duration</dt><dd>0m34s</dd></div>
+        <div><dt>Views</dt><dd>3.4K</dd></div>
+        <div><dt>Unique viewers</dt><dd>2.9K</dd></div>
+        <div><dt>Active viewers</dt><dd>104</dd></div>
+        <div><dt>Average concurrent viewers</dt><dd>65</dd></div>
+        <div><dt>Likes</dt><dd>52.9K</dd></div>
+      </dl>
+    </article>
+    <article class="stream stream-b" data-drift="y 2.5">
+      <h3>Apr 15 <small>“12.5K LIVE!!” · 1 h 48 min</small></h3>
+      <figure class="shot"><img src="assets/tiktok-apr15.jpg" alt="TikTok Key metrics for the Apr 15 LIVE: views 5.3K, unique viewers 4.7K, active viewers 261, average watch duration 0m46s, peak concurrent viewers 193, average concurrent viewers 114" loading="lazy"></figure>
+      <dl>
+        <div class="key"><dt>Average watch duration</dt><dd>0m46s</dd></div>
+        <div><dt>Views</dt><dd>5.3K</dd></div>
+        <div><dt>Unique viewers</dt><dd>4.7K</dd></div>
+        <div><dt>Active viewers</dt><dd>261</dd></div>
+        <div><dt>Average concurrent viewers</dt><dd>114</dd></div>
+        <div><dt>Likes</dt><dd>9.5K</dd></div>
+      </dl>
+    </article>
+  </div>
+  <p class="method">Comparison group: two of my own LIVE streams, same account. Values from TikTok's LIVE <b>Key metrics › Viewership</b> panel, dates as TikTok shows them. Not everything rose: likes went from 52.9K to 9.5K.</p>
+
+  <aside class="pct" aria-labelledby="pct-title" data-reveal>
+    <figure class="shot"><img src="assets/tiktok-apr16-performance.jpg" alt="TikTok Performance panel for the Apr 16 LIVE: total views have exceeded 99% of creators with similar performance" loading="lazy"></figure>
+    <div>
+      <p class="pct-num" id="pct-title" data-drift="x -4">99%</p>
+      <p class="pct-quote">“Total views have exceeded 99% of creators with similar performance.”</p>
+      <p class="method">TikTok's Performance panel for my Apr 16 LIVE (“12.5K LIVE!!”, 1 h 59 min, 5.2K views). <b>What's ranked:</b> total views. <b>Against:</b> TikTok's group of creators with similar performance. The Feb 15 stream shows the same line.</p>
+    </div>
+  </aside>
+</section>
+
+<!-- pink → night: the waves thin into the aurora and numbers come out as stars -->
+<div class="band band-dusk" data-sky="#2b1236 #7a2f63" data-glow="255 45 111 .18 50 100 90 45" aria-hidden="true"></div>
+
+<!-- ═════════ 05 · THEN → NOW (finale) ═════════
+     Scrolling through this section pins one scene. The old site cracks, breaks apart,
+     and opens onto a landscape built from every world above — no project screenshots repeated. -->
+<section class="finale" id="then-now" aria-labelledby="finale-title" data-sky="#070e19 #192a35" data-glow="0 0 0 0 50 50 50 50">
+  <div class="finale-track" data-finale>
+    <div class="finale-stage">
+      <div class="dawn" aria-hidden="true">
+        <canvas class="dawn-sky"></canvas>
+        <svg class="forest dawn-mtn" data-tone="dmtn" data-trees="8" data-seed="17" data-summit=".68"></svg>
+        <svg class="forest dawn-far" data-tone="dfar" data-trees="44" data-seed="29"></svg>
+        <svg class="dawn-mine" data-seed="41"></svg>
+        <div class="ridge-wildlife">
+          <svg class="ridge-fox" viewBox="0 0 69 32">
+            <path fill="#854626" d="M30 16 19 14 4 6 1 7 7 17 19 23 31 22Z"/>
+            <path fill="#e3cb9a" d="M1 7 4 6 11 10 7 16Z"/>
+            <g class="ridge-legs" fill="none" stroke="#261c18" stroke-width="3">
+              <path d="m30 20-1 5-3 6m27-12 2 8 3 4"/><path d="m37 20-1 7 2 4m13-11-4 8-3 3"/>
+            </g>
+            <path fill="#b96a39" d="m25 16 9-4 13 2 6-4 6 4-3 7-10 2-14 1-9-4Z"/>
+            <path fill="#d1844b" d="m49 12 4-5 2-7 5 8 8 5-6 4-7 1Z"/>
+            <path fill="#e9d5b1" d="m57 15 11-2-6 4-6 2Z"/><circle cx="61" cy="10.8" r="1"/>
+          </svg>
+          <svg class="ridge-branch" viewBox="0 0 180 116">
+            <path fill="#19261f" d="M0 12 25 22 62 25 91 17 124 20 151 14 131 24 99 23 73 34 29 36 0 30Z"/>
+            <path fill="#19261f" d="m36 25 10-16 24-9-18 13-5 15Z"/>
+            <g class="ridge-spider">
+              <path d="M111 22v52" stroke="#ddb788" opacity=".4"/>
+              <g fill="#151b19" stroke="#192019" stroke-width="1.8">
+                <ellipse cx="111" cy="76" rx="4" ry="5"/><circle cx="111" cy="81" r="2.2"/>
+                <path fill="none" d="m109 77-5-3-3 4m8 1-6 1-2 4m8-3-4 3v3m8-10 5-3 3 4m-8 1 6 1 2 4m-8-3 4 3v3"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="finale-head"><h2 id="finale-title">See the <i>Evolution</i></h2></div>
+      <div class="then-stack">
+        <figure class="then then-front"><img src="assets/then-portfolio.jpg" alt="My spring 2026 portfolio, Marking territory in the AI era"></figure>
+        <figure class="then then-back"><img src="assets/then-rater.jpg" alt="My spring 2026 RATER site, The architecture of judgment"></figure>
+      </div>
+      <canvas class="shards" aria-hidden="true"></canvas>
+      <div class="dawn-copy" inert>
+        <p class="thesis thesis-long"><span>Adapting to the</span> <em>modern environment</em></p>
+        <button type="button" class="loop" aria-label="Animate the Create, Measure, Improve, Reinvest cycle" aria-pressed="false">
+          <svg viewBox="0 0 240 240" aria-hidden="true">
+            <g class="orbit">
+              <circle class="orbit-track" cx="120" cy="120" r="78"/>
+              <circle class="orbit-ticks" cx="120" cy="120" r="89"/>
+              <g class="orbit-stations">
+                <g transform="translate(120 42)"><g class="orbit-label"><circle r="3.6"/><text y="-14">Create</text></g></g>
+                <g transform="translate(198 120)"><g class="orbit-label"><circle r="3.6"/><text y="-14">Measure</text></g></g>
+                <g transform="translate(120 198)"><g class="orbit-label"><circle r="3.6"/><text y="-14">Improve</text></g></g>
+                <g transform="translate(42 120)"><g class="orbit-label"><circle r="3.6"/><text y="-14">Reinvest</text></g></g>
+              </g>
+            </g>
+            <g class="orbit-beacon"><path d="m120 99 4.3 16.7L141 120l-16.7 4.3L120 141l-4.3-16.7L99 120l16.7-4.3Z"/><circle cx="120" cy="120" r="25"/></g>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="foot-name">Michael Moudatsos</p>
+  <p class="foot-links">
+    <a href="https://github.com/Modrilexx" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/michael-m-05a474253/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="mailto:mm2887@njit.edu">Email</a>
+  </p>
+  <p class="foot-note">IS218 · Building Web Applications · Fall 2026</p>
+</footer>
+</body>
+</html>
